@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Wahid Mohabbat 🥰</title>
+    <style>
+        body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: #fdfafb; overflow: hidden; font-family: 'Georgia', serif; touch-action: manipulation; }
+        #opener { text-align: center; z-index: 100; }
+        .lavender-box { width: 140px; height: 140px; background: #e6e6fa; border: 3px solid #b19cd9; border-radius: 20px; display: flex; justify-content: center; align-items: center; font-size: 60px; cursor: pointer; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(177, 156, 217, 0.3); transition: transform 0.3s; }
+        .lavender-box:active { transform: scale(0.9); }
+        .tap-btn { background: #b19cd9; color: white; border: none; padding: 12px 30px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        #story-container { display: none; text-align: center; z-index: 50; width: 100%; }
+        .story-img { max-width: 85%; max-height: 70vh; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        #letter-card { display: none; width: 90%; max-width: 450px; height: 85vh; background: #fff; border-radius: 25px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); position: relative; z-index: 500; overflow-y: auto; padding: 30px; scrollbar-width: none; }
+        .bold-title { font-weight: 900; font-size: 2.2em; color: #7b1fa2; text-align: center; margin: 0; }
+        .message-body { font-size: 1.1rem; line-height: 1.8; color: #444; text-align: center; white-space: pre-wrap; margin-top: 20px; }
+        .spark { position: absolute; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; }
+        @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body onclick="nextStep(event)">
+    <audio id="bgMusic" loop><source src="song.mp3" type="audio/mpeg"></audio>
+
+    <div id="opener">
+        <div class="lavender-box">🎁</div>
+        <button class="tap-btn">OPEN MY HEART</button>
+    </div>
+
+    <div id="story-container">
+        <img id="display-img" class="story-img" src="">
+        <p style="color: #b19cd9; margin-top: 15px; font-weight: bold; font-family: sans-serif;">Tap to see more... ✨</p>
+    </div>
+
+    <div id="letter-card" onclick="event.stopPropagation()">
+        <h1 class="bold-title">HAPPY BIRTHDAY 🎂</h1>
+        <p style="text-align:center; font-style:italic; color:#9370db; margin: 15px 0;">"Wishing you a day as perfect as you are!"</p>
+        <div class="message-body" id="text-container"></div>
+        <div style="text-align: center; font-weight: bold; color: #9370db; margin-top: 30px; padding-bottom: 50px; font-size: 1.4em;">Mr shohar 🥰😚</div>
+    </div>
+
+    <script>
+        // List of your 11 images
+        const images = ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg", "10.jpg", "11.jpg"];
+        
+        const longMessage = `Many many happy returns of the day 😚✨\n\nmeri jaan mei shukar karti hu allah ka ki unnei meko itni pyaari behtareen niyamat diye tum bohut pyaare ho haar tarike mei behtareen ho or mere sukoon ho bacha allah tumhari saari duaon qubool kare joh tum kamiyabi kei bareime sochte ho usse 10 times zada mile haar din khushiyan sukoon or khudka better version bante raho or meko yakeen hai sab kuch bohut hi aasaani se or jaldi hojayega abhi yeh din mil nhi sakte shaq hoga na waha per bohutttt badi wali hugg 🤗🤗🤗🤗 or bohutt lambi kiss meri jaan 😚😚 yeh time mere allah nei mere khayal batane keiliye tumse khud baat karne ki taufiq di hai toh mei jitna shukar karu mere rabb ka bohut kam hai meri jaan yeh pure time mei itna malum hogaya ki mei tumse koi bhi sitaution ho mere pyaar tumhare liyei kabhi kam ya hatt nhi jayega tum the ho or rahoge meri wahid mohabbat jannah koi bhi tumhari place nhi lei sakta ya lei sakti hai chahiye woh humhare bache hi q na ho bacha tum itne zada pyaare ho na ki bass aise lagta hai touch karte raho ya kiss karte rahu itna zada pasand hai tumhara choti choti cheezoin keiliye care karna meri soul judd gaie hai ya phele se mil gaie thi qpan dono ki souls nhi malum per joh bhi hai bohut zada perfect hai tum bohut perfect ho meko tumse milne kei baad malum hua ki mere type kya hai ki meko kis tarike ka insaan sachi mei pasand aate hai or baby tumhare alawa koi or kabhi bhi pasand nhi aa sakta hai q ki ek Turkish saying hai ki when you fall for a pair of eye your eyes became blind for others or meri jaan tumhari itni behtareen tarike ke se mohabbat batana mei haar waqt shukar karu kam hai baby q ki allah nei itni behtareen kimti niyamat diye hai tumhe saari khusiyan mile mere bacha meri wahid mohabbat bohut bohut jazakallah khair mere liyei paida hone keiliye alhumdullillah jannah meri behaad se zada wali pasand you are the bestest person i know 🥰 mujhe tumse behaad behaddd mohabbat hai mere bacha meri jaan or mere pyaare shohar without paper or with paper you are and will be my husband 😌😚`;
+
+        let currentStep = -1;
+        function nextStep(e) {
+            createFirework(e.clientX, e.clientY);
+            if (currentStep === -1) {
+                document.getElementById('opener').style.display = 'none';
+                document.getElementById('story-container').style.display = 'block';
+                document.getElementById('bgMusic').play();
+                currentStep = 0;
+                showImage();
+            } else if (currentStep < images.length) {
+                currentStep++;
+                if (currentStep === images.length) { 
+                    showFinalLetter(); 
+                } else { 
+                    showImage(); 
+                }
+            }
+        }
+
+        function showImage() {
+            document.getElementById('display-img').src = images[currentStep];
+        }
+
+        function showFinalLetter() {
+            document.getElementById('story-container').style.display = 'none';
+            document.getElementById('letter-card').style.display = 'block';
+            let i = 0;
+            const container = document.getElementById("text-container");
+            function typing() {
+                if (i < longMessage.length) {
+                    container.innerHTML += longMessage.charAt(i);
+                    i++;
+                    setTimeout(typing, 40);
+                }
+            }
+            typing();
+        }
+
+        function createFirework(x, y) {
+            for(let i=0; i<8; i++) {
+                const s = document.createElement('div');
+                s.className = 'spark';
+                s.style.backgroundColor = ['#b19cd9', '#ffd700', '#ff69b4'][Math.floor(Math.random()*3)];
+                s.style.left = x + 'px'; s.style.top = y + 'px';
+                document.body.appendChild(s);
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 20 + Math.random() * 60;
+                s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(0)`, opacity: 0 }], { duration: 600 }).onfinish = () => s.remove();
+            }
+        }
+    </script>
+</body>
+</html>
